@@ -1,0 +1,26 @@
+/* Additional global animation utilities */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.parallax-layer {
+  will-change: transform;
+}
+
+.cursor-none {
+  cursor: none;
+}
+
+@media (min-width: 1024px) {
+  .cursor-none * {
+    cursor: none;
+  }
+}

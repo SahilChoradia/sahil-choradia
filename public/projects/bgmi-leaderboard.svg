@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#1a1208"/>
+  <rect x="220" y="140" width="360" height="220" rx="12" fill="#f59e0b" opacity="0.15"/>
+  <rect x="260" y="180" width="280" height="36" rx="6" fill="#f59e0b" opacity="0.35"/>
+  <rect x="260" y="230" width="240" height="28" rx="4" fill="#fbbf24" opacity="0.25"/>
+  <rect x="260" y="270" width="200" height="28" rx="4" fill="#fbbf24" opacity="0.2"/>
+  <rect x="260" y="310" width="160" height="28" rx="4" fill="#fbbf24" opacity="0.15"/>
+  <text x="400" y="120" text-anchor="middle" fill="#fef3c7" font-family="system-ui" font-size="28" font-weight="600">BGMI Leaderboard</text>
+  <text x="400" y="148" text-anchor="middle" fill="#fcd34d" font-family="system-ui" font-size="14">Esports Rankings</text>
+</svg>

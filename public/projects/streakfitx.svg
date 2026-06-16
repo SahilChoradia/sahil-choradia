@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0a1a14"/>
+  <path d="M400 120 L480 280 L320 280 Z" fill="#10b981" opacity="0.4"/>
+  <rect x="300" y="300" width="200" height="120" rx="16" fill="#10b981" opacity="0.2"/>
+  <text x="400" y="260" text-anchor="middle" fill="#d1fae5" font-family="system-ui" font-size="28" font-weight="600">StreakFitX</text>
+  <text x="400" y="290" text-anchor="middle" fill="#6ee7b7" font-family="system-ui" font-size="14">Fitness Tracker</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0f0a1a"/>
+  <circle cx="300" cy="200" r="50" fill="#8b5cf6" opacity="0.4"/>
+  <circle cx="500" cy="200" r="50" fill="#a78bfa" opacity="0.4"/>
+  <line x1="350" y1="200" x2="450" y2="200" stroke="#8b5cf6" stroke-width="3" opacity="0.6"/>
+  <rect x="250" y="320" width="300" height="100" rx="16" fill="#8b5cf6" opacity="0.15"/>
+  <text x="400" y="290" text-anchor="middle" fill="#ede9fe" font-family="system-ui" font-size="28" font-weight="600">UniLoop</text>
+  <text x="400" y="320" text-anchor="middle" fill="#c4b5fd" font-family="system-ui" font-size="14">Student Network</text>
+</svg>
