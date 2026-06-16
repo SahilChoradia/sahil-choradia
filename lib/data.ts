@@ -4,7 +4,7 @@ export const personal = {
   lastName: "Choradia",
   location: "Mumbai, India",
   email: "sahilchoradia@gmail.com",
-  phone: "9321779306",
+  phone: "8879241607",
   roles: ["Software Developer", "Full Stack Developer", "IT Student"],
   tagline:
     "Building scalable web applications, modern user experiences, and impactful digital solutions.",
