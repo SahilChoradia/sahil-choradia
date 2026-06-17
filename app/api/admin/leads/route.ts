@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getCollection } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { ObjectId } from "mongodb";
 
 export async function GET(request: Request) {
   const session = await getServerSession(authOptions);
@@ -13,32 +14,40 @@ export async function GET(request: Request) {
   const search = searchParams.get("search") || "";
   const status = searchParams.get("status") || "";
   const page = parseInt(searchParams.get("page") || "1");
-  const limit = parseInt(searchParams.get("limit") || "20");
+  const limit = parseInt(searchParams.get("limit") || "10");
 
-  const where: any = {};
+  const filter: Record<string, any> = {};
   if (search) {
-    where.OR = [
-      { name: { contains: search } },
-      { email: { contains: search } },
-      { phone: { contains: search } },
-      { company: { contains: search } },
+    filter.$or = [
+      { name: { $regex: search, $options: "i" } },
+      { email: { $regex: search, $options: "i" } },
+      { phone: { $regex: search, $options: "i" } },
+      { company: { $regex: search, $options: "i" } },
     ];
   }
   if (status && status !== "all") {
-    where.status = status;
+    filter.status = status;
   }
 
+  const leadsColl = await getCollection("leads");
   const [leads, total] = await Promise.all([
-    db.lead.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * limit,
-      take: limit,
-    }),
-    db.lead.count({ where }),
+    leadsColl
+      .find(filter)
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .toArray(),
+    leadsColl.countDocuments(filter),
   ]);
 
-  return NextResponse.json({ leads, total, page, limit });
+  // Serialize _id to id string for frontend
+  const serialized = leads.map((l) => ({
+    ...l,
+    id: l._id.toString(),
+    _id: undefined,
+  }));
+
+  return NextResponse.json({ leads: serialized, total, page, limit });
 }
 
 export async function DELETE(request: Request) {
@@ -54,7 +63,8 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "ID required" }, { status: 400 });
   }
 
-  await db.lead.delete({ where: { id } });
+  const leadsColl = await getCollection("leads");
+  await leadsColl.deleteOne({ _id: new ObjectId(id) });
   return NextResponse.json({ success: true });
 }
 
@@ -71,10 +81,11 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "ID and status required" }, { status: 400 });
   }
 
-  const lead = await db.lead.update({
-    where: { id },
-    data: { status },
-  });
+  const leadsColl = await getCollection("leads");
+  await leadsColl.updateOne(
+    { _id: new ObjectId(id) },
+    { $set: { status, updatedAt: new Date() } }
+  );
 
-  return NextResponse.json({ lead });
+  return NextResponse.json({ success: true });
 }

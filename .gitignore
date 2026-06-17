@@ -40,4 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
+# whatsapp-web.js
+.wwebjs_auth/
+.wwebjs_cache/

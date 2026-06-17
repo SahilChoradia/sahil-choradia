@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
     "whatsapp-web.js",
     "puppeteer",
     "unzipper",
-    "@aws-sdk/client-s3"
-  ]
+    "@aws-sdk/client-s3",
+  ],
 };
 
 export default nextConfig;

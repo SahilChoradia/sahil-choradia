@@ -1,9 +1,10 @@
 import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { db } from "@/lib/db";
+import { getCollection } from "@/lib/db";
 import bcrypt from "bcrypt";
 
 export const authOptions: NextAuthOptions = {
+  secret: process.env.NEXTAUTH_SECRET,
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -16,9 +17,8 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
-        const admin = await db.admin.findUnique({
-          where: { username: credentials.username },
-        });
+        const adminsColl = await getCollection("admins");
+        const admin = await adminsColl.findOne({ username: credentials.username });
 
         if (!admin) {
           return null;
@@ -34,9 +34,9 @@ export const authOptions: NextAuthOptions = {
         }
 
         return {
-          id: admin.id,
+          id: admin._id.toString(),
           name: admin.username,
-          needsPasswordChange: admin.needsPasswordChange,
+          needsPasswordChange: !!admin.needsPasswordChange,
         };
       },
     }),

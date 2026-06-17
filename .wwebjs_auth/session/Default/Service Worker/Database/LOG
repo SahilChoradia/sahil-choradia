@@ -1,2 +1,3 @@
-2026/06/16-17:25:09.839 a3dc Creating DB D:\sahil-choradia\.wwebjs_auth\session\Default\Service Worker\Database since it was missing.
-2026/06/16-17:25:09.850 a3dc Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Service Worker\Database/MANIFEST-000001
+2026/06/17-11:30:59.982 c534 Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Service Worker\Database/MANIFEST-000001
+2026/06/17-11:30:59.983 c534 Recovering log #3
+2026/06/17-11:30:59.983 c534 Reusing old log D:\sahil-choradia\.wwebjs_auth\session\Default\Service Worker\Database/000003.log 

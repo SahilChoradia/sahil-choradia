@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getCollection } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
@@ -9,19 +9,23 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  // Get leads from the last 30 days for daily chart
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-  const leads = await db.lead.findMany({
-    where: { createdAt: { gte: thirtyDaysAgo } },
-    select: { createdAt: true, status: true },
-    orderBy: { createdAt: "asc" },
-  });
+  const twelveMonthsAgo = new Date();
+  twelveMonthsAgo.setMonth(twelveMonthsAgo.getMonth() - 12);
 
-  // Daily contacts
+  const leadsColl = await getCollection("leads");
+
+  // Daily leads (last 30 days)
+  const recentLeads = await leadsColl
+    .find({ createdAt: { $gte: thirtyDaysAgo } })
+    .project({ createdAt: 1, status: 1 })
+    .sort({ createdAt: 1 })
+    .toArray();
+
   const dailyMap: Record<string, { date: string; count: number; replied: number; pending: number }> = {};
-  leads.forEach((lead) => {
+  recentLeads.forEach((lead) => {
     const day = lead.createdAt.toISOString().split("T")[0];
     if (!dailyMap[day]) {
       dailyMap[day] = { date: day, count: 0, replied: 0, pending: 0 };
@@ -32,14 +36,11 @@ export async function GET() {
   });
   const daily = Object.values(dailyMap);
 
-  // Monthly contacts (last 12 months)
-  const twelveMonthsAgo = new Date();
-  twelveMonthsAgo.setMonth(twelveMonthsAgo.getMonth() - 12);
-
-  const allLeads = await db.lead.findMany({
-    where: { createdAt: { gte: twelveMonthsAgo } },
-    select: { createdAt: true, status: true },
-  });
+  // Monthly leads (last 12 months)
+  const allLeads = await leadsColl
+    .find({ createdAt: { $gte: twelveMonthsAgo } })
+    .project({ createdAt: 1, status: 1 })
+    .toArray();
 
   const monthlyMap: Record<string, { month: string; count: number; replied: number; pending: number }> = {};
   allLeads.forEach((lead) => {

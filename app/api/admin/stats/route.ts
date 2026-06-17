@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getCollection } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
@@ -13,12 +13,13 @@ export async function GET() {
   const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
+  const leadsColl = await getCollection("leads");
   const [total, pending, replied, todayCount, monthlyCount] = await Promise.all([
-    db.lead.count(),
-    db.lead.count({ where: { status: "pending" } }),
-    db.lead.count({ where: { status: "replied" } }),
-    db.lead.count({ where: { createdAt: { gte: startOfDay } } }),
-    db.lead.count({ where: { createdAt: { gte: startOfMonth } } }),
+    leadsColl.countDocuments({}),
+    leadsColl.countDocuments({ status: "pending" }),
+    leadsColl.countDocuments({ status: "replied" }),
+    leadsColl.countDocuments({ createdAt: { $gte: startOfDay } }),
+    leadsColl.countDocuments({ createdAt: { $gte: startOfMonth } }),
   ]);
 
   const responseRate = total > 0 ? Math.round((replied / total) * 100) : 0;

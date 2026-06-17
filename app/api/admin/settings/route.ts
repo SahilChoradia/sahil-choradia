@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getCollection } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import bcrypt from "bcrypt";
@@ -10,11 +10,16 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const settings = await db.settings.findFirst();
-  const admin = await db.admin.findUnique({
-    where: { username: (session.user as any).name },
-    select: { username: true, needsPasswordChange: true },
-  });
+  const [settingsColl, adminsColl] = await Promise.all([
+    getCollection("settings"),
+    getCollection("admins"),
+  ]);
+
+  const settings = await settingsColl.findOne({});
+  const admin = await adminsColl.findOne(
+    { username: (session.user as any).name },
+    { projection: { username: 1, needsPasswordChange: 1 } }
+  );
 
   return NextResponse.json({ settings, admin });
 }
@@ -30,9 +35,8 @@ export async function PATCH(request: Request) {
 
   if (type === "password") {
     const { currentPassword, newPassword } = body;
-    const admin = await db.admin.findUnique({
-      where: { username: (session.user as any).name },
-    });
+    const adminsColl = await getCollection("admins");
+    const admin = await adminsColl.findOne({ username: (session.user as any).name });
 
     if (!admin) {
       return NextResponse.json({ error: "Admin not found" }, { status: 404 });
@@ -44,27 +48,21 @@ export async function PATCH(request: Request) {
     }
 
     const hash = await bcrypt.hash(newPassword, 12);
-    await db.admin.update({
-      where: { id: admin.id },
-      data: { passwordHash: hash, needsPasswordChange: false },
-    });
+    await adminsColl.updateOne(
+      { _id: admin._id },
+      { $set: { passwordHash: hash, needsPasswordChange: false, updatedAt: new Date() } }
+    );
 
     return NextResponse.json({ success: true });
   }
 
   if (type === "settings") {
     const { whatsappTemplate, autoMessagingEnabled } = body;
-    const settings = await db.settings.findFirst();
-
-    if (!settings) {
-      return NextResponse.json({ error: "Settings not found" }, { status: 404 });
-    }
-
-    await db.settings.update({
-      where: { id: settings.id },
-      data: { whatsappTemplate, autoMessagingEnabled },
-    });
-
+    const settingsColl = await getCollection("settings");
+    await settingsColl.updateOne(
+      {},
+      { $set: { whatsappTemplate, autoMessagingEnabled, updatedAt: new Date() } }
+    );
     return NextResponse.json({ success: true });
   }
 
