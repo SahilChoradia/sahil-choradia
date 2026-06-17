@@ -1,3 +1,2 @@
-2026/06/17-11:30:59.978 b88 Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Sync Data\LevelDB/MANIFEST-000001
-2026/06/17-11:30:59.981 b88 Recovering log #3
-2026/06/17-11:30:59.982 b88 Reusing old log D:\sahil-choradia\.wwebjs_auth\session\Default\Sync Data\LevelDB/000003.log 
+2026/06/17-12:04:53.305 a9ac Creating DB D:\sahil-choradia\.wwebjs_auth\session\Default\Sync Data\LevelDB since it was missing.
+2026/06/17-12:04:53.330 a9ac Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Sync Data\LevelDB/MANIFEST-000001

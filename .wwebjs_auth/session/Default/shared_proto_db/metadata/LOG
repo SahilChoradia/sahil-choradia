@@ -1,3 +1,2 @@
-2026/06/17-11:31:00.563 977c Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\shared_proto_db\metadata/MANIFEST-000001
-2026/06/17-11:31:00.564 977c Recovering log #3
-2026/06/17-11:31:00.564 977c Reusing old log D:\sahil-choradia\.wwebjs_auth\session\Default\shared_proto_db\metadata/000003.log 
+2026/06/17-12:04:53.398 c3a4 Creating DB D:\sahil-choradia\.wwebjs_auth\session\Default\shared_proto_db\metadata since it was missing.
+2026/06/17-12:04:53.427 c3a4 Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\shared_proto_db\metadata/MANIFEST-000001

@@ -1,3 +1,2 @@
-2026/06/17-11:31:00.000 8694 Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Site Characteristics Database/MANIFEST-000001
-2026/06/17-11:31:00.001 8694 Recovering log #3
-2026/06/17-11:31:00.001 8694 Reusing old log D:\sahil-choradia\.wwebjs_auth\session\Default\Site Characteristics Database/000003.log 
+2026/06/17-12:04:53.331 e32c Creating DB D:\sahil-choradia\.wwebjs_auth\session\Default\Site Characteristics Database since it was missing.
+2026/06/17-12:04:53.363 e32c Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Site Characteristics Database/MANIFEST-000001

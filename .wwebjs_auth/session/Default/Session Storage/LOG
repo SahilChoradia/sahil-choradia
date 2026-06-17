@@ -1,3 +1,2 @@
-2026/06/17-11:31:01.173 90f8 Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Session Storage/MANIFEST-000001
-2026/06/17-11:31:01.175 90f8 Recovering log #3
-2026/06/17-11:31:01.178 90f8 Reusing old log D:\sahil-choradia\.wwebjs_auth\session\Default\Session Storage/000003.log 
+2026/06/17-12:04:53.436 b0e4 Creating DB D:\sahil-choradia\.wwebjs_auth\session\Default\Session Storage since it was missing.
+2026/06/17-12:04:53.488 b0e4 Reusing MANIFEST D:\sahil-choradia\.wwebjs_auth\session\Default\Session Storage/MANIFEST-000001
