@@ -9,6 +9,19 @@ class WhatsAppService {
 
   constructor() {
     if (typeof window !== 'undefined') return;
+
+    // Avoid initializing during Next.js build or export phases
+    const isBuildPhase =
+      process.env.NEXT_PHASE === 'phase-production-build' ||
+      process.env.NEXT_PHASE === 'phase-export' ||
+      process.argv.includes('build') ||
+      process.env.IS_BUILD === 'true';
+
+    if (isBuildPhase) {
+      console.log('Skipping WhatsApp initialization during build/export phase.');
+      return;
+    }
+
     this.initialize();
   }
 
@@ -33,8 +46,19 @@ class WhatsAppService {
         authStrategy: new LocalAuth(),
         puppeteer: {
           headless: true,
-          args: ['--no-sandbox', '--disable-setuid-sandbox'],
+          args: [
+            '--no-sandbox',
+            '--disable-setuid-sandbox',
+            '--disable-dev-shm-usage',
+            '--disable-gpu',
+            '--no-first-run',
+            '--no-zygote',
+            '--single-process',
+            '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
+          ],
+          executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
         },
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
       });
 
       this.client.on('qr', (qr) => {
@@ -213,7 +237,7 @@ class WhatsAppService {
   }
 }
 
-// Global singleton pattern to avoid multiple instances in Next.js development
+// Global singleton pattern to avoid multiple instances in Next.js
 const globalForWhatsApp = globalThis as unknown as {
   whatsappService: WhatsAppService | undefined;
 };
@@ -221,6 +245,5 @@ const globalForWhatsApp = globalThis as unknown as {
 export const whatsappService =
   globalForWhatsApp.whatsappService ?? new WhatsAppService();
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForWhatsApp.whatsappService = whatsappService;
-}
+// Always store in globalThis to prevent multiple initializations in production
+globalForWhatsApp.whatsappService = whatsappService;
