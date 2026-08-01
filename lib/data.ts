@@ -30,7 +30,7 @@ export const education = [
 export const experience = [
   {
     company: "Autowhat AI",
-    role: "Software Developer Intern",
+    role: "Software Developer",
     period: "Nov 2025 – Present",
     responsibilities: [
       "Developing scalable web applications",
