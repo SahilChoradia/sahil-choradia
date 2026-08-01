@@ -124,7 +124,7 @@ export function PremiumContact() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="p-phone" className="text-white/60">Phone Number *</Label>
-                    <Input id="p-phone" name="phone" type="tel" placeholder="+91 8879241607" className="border-white/10 bg-white/5 text-white placeholder:text-white/30" required />
+                    <Input id="p-phone" name="phone" type="tel" placeholder="+91 9321779306" className="border-white/10 bg-white/5 text-white placeholder:text-white/30" required />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="p-company" className="text-white/60">Company</Label>

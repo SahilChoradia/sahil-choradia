@@ -130,7 +130,7 @@ export function ModernContact() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="m-phone">Phone Number *</Label>
-                    <Input id="m-phone" name="phone" type="tel" placeholder="+91 8879241607" required />
+                    <Input id="m-phone" name="phone" type="tel" placeholder="+91 9321779306" required />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="m-company">Company</Label>
