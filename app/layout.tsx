@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Sahil Choradia",
   },
   description:
-    "Portfolio of Sahil Rajesh Choradia — Full Stack Developer & IT Student from Mumbai, India. Building scalable web applications and modern user experiences.",
+    "Portfolio of Sahil Rajesh Choradia — Full Stack Developer from Mumbai, India. Building scalable web applications and modern user experiences.",
   keywords: [
     "Sahil Choradia",
     "Software Developer",
